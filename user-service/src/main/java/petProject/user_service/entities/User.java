@@ -2,6 +2,7 @@ package petProject.user_service.entities;
 import jakarta.persistence.*;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import petProject.user_service.enums.*;
 
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Entity
@@ -16,8 +17,8 @@ public class User {
             int age,
             String email,
             String phoneNumber,
-            String role,
-            String status
+            Role role,
+            Status status
     )
     {
         this.firstName = firstName;
@@ -49,11 +50,13 @@ public class User {
     @Column(name = "phone_number", nullable = true)
     private String phoneNumber;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
-    private String role;
+    private Role role;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
-    private String status;
+    private Status status = Status.ACTIVE;
 
     public void setUserId(Long userId){
         this.userId = userId;
@@ -103,19 +106,19 @@ public class User {
         return this.phoneNumber;
     }
 
-    public void setRole(String role){
+    public void setRole(Role role){
         this.role = role;
     }
 
-    public String getRole(){
+    public Role getRole(){
         return this.role;
     }
 
-    public void setStatus(String status){
+    public void setStatus(Status status){
         this.status = status;
     }
 
-    public String getStatus(){
+    public Status getStatus(){
         return this.status;
     }
 }
